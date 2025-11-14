@@ -1,0 +1,45 @@
+[gd_scene load_steps=5 format=3 uid="uid://be7f6mk8skydy"]
+
+[ext_resource type="Texture2D" uid="uid://ekj1qqn8jyy8" path="res://icon.svg" id="1_v6j2b"]
+[ext_resource type="Script" path="res://player.gd" id="1_ynrhw"]
+
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_rmylj"]
+radius = 32.0
+height = 64.0
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_hudph"]
+size = Vector2(64, 64)
+
+[node name="Player" type="CharacterBody2D"]
+collision_mask = 7
+script = ExtResource("1_ynrhw")
+
+[node name="Icon" type="Sprite2D" parent="."]
+position = Vector2(-2.38419e-07, 0)
+scale = Vector2(0.5, 0.5)
+texture = ExtResource("1_v6j2b")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="."]
+shape = SubResource("CapsuleShape2D_rmylj")
+
+[node name="GrabHB" type="Area2D" parent="."]
+collision_layer = 0
+collision_mask = 2
+monitoring = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GrabHB"]
+position = Vector2(64, 0)
+shape = SubResource("RectangleShape2D_hudph")
+
+[node name="GrabDuration" type="Timer" parent="."]
+wait_time = 0.1
+one_shot = true
+
+[node name="RockIcon" type="Sprite2D" parent="."]
+visible = false
+position = Vector2(0, -56)
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("1_v6j2b")
+
+[connection signal="body_entered" from="GrabHB" to="." method="_on_grab_hb_body_entered"]
+[connection signal="timeout" from="GrabDuration" to="." method="_on_timer_timeout"]

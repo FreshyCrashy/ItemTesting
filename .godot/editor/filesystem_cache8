@@ -1,0 +1,11 @@
+ea4bc82a6ad023ab7ee23ee620429895
+::res://::1763133908
+export_presets.cfg::TextFile::-1::1763053169::0::1::::<><>::
+icon.svg::CompressedTexture2D::301992901394767657::1762864477::1762864484::1::::<><>::
+level.gd::GDScript::-1::1763052499::0::1::::<>Node2D<>::
+level.tscn::PackedScene::8055346718727154476::1763054745::0::1::::<><>::res://level.gd<>uid://be7f6mk8skydy::::res://player.tscn<>uid://bksr4mke5qlo2::::res://pf_map_32x5.png
+pf_map_32x5.png::CompressedTexture2D::3126552542497492483::1763052639::1763052639::1::::<><>::
+player.gd::GDScript::-1::1763052441::0::1::::<>CharacterBody2D<>::
+player.tscn::PackedScene::2733595738202117358::1763054745::0::1::::<><>::uid://ekj1qqn8jyy8::::res://icon.svg<>res://player.gd
+rock.gd::GDScript::-1::1763052214::0::1::::Rock<>CharacterBody2D<>::
+rock.tscn::PackedScene::8685509865264083579::1763054745::0::1::::<><>::res://rock.gd<>uid://ekj1qqn8jyy8::::res://icon.svg
